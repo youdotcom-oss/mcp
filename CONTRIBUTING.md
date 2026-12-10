@@ -1,247 +1,37 @@
-# Contributing to You.com MCP Server
+# Contributing
 
-Thank you for your interest in contributing! This guide will help you get started.
+This repository hosts the [MCP registry](https://registry.modelcontextprotocol.io)
+metadata (`server.json`) for You.com's **hosted** MCP server at
+`https://api.you.com/mcp`. It contains no server code — the server is operated
+by You.com and its source is not published here.
 
-## Table of Contents
+## Pull requests
 
-- [Code of Conduct](#code-of-conduct)
-- [Getting Started](#getting-started)
-- [How to Contribute](#how-to-contribute)
-- [Development Workflow](#development-workflow)
-- [Getting Help](#getting-help)
+We **do not accept pull requests from outside contributors.** The files in
+this repository are maintained by the You.com team and are kept in sync with
+our hosted service. Pull requests opened by non-maintainers will be closed
+without review.
 
-## Code of Conduct
+If you spot a problem in this repository or with the hosted server, please
+**file an issue** instead.
 
-This project adheres to professional open-source standards. Be respectful, constructive, and collaborative in all interactions.
+## Issues
 
-## Getting Started
+Issues are welcome. Before filing:
 
-### Prerequisites
+1. Search [existing issues](https://github.com/youdotcom-oss/mcp/issues) to
+   avoid duplicates.
+2. Use the provided issue template.
+3. Include the endpoint you used (`https://api.you.com/mcp`, `/finance`,
+   `/research`, or `/free`), your MCP client and version, and any relevant
+   logs. Redact API keys and personal data.
 
-- Bun >= 1.2.21
-- You.com API key from [you.com/platform/api-keys](https://you.com/platform/api-keys)
+For account, billing, or API-key help, contact
+[support@you.com](mailto:support@you.com) instead of opening an issue.
 
-### Quick Setup
+## For maintainers
 
-```bash
-git clone https://github.com/youdotcom-oss/mcp.git
-cd mcp
-bun install
-echo "export YDC_API_KEY=your-key" > .env
-source .env
-bun run dev
-```
-
-For detailed development setup, code patterns, and architecture, see [AGENTS.md](./AGENTS.md).
-
-## How to Contribute
-
-### Reporting Bugs
-
-**Before submitting**: Check [existing issues](https://github.com/youdotcom-oss/mcp/issues)
-
-**When reporting**, include:
-
-- Clear description of the bug
-- Steps to reproduce
-- Expected vs actual behavior
-- Environment details (Bun version, OS, MCP client)
-- Error logs from your MCP client
-
-**Where to report**:
-
-- GitHub Issues: https://github.com/youdotcom-oss/mcp/issues
-- Email: support@you.com (for security issues)
-
-### Suggesting Enhancements
-
-We welcome feature requests! Please:
-
-1. Check if the feature already exists or is planned
-2. Open an issue describing the enhancement
-3. Explain the use case and benefits
-4. Be open to discussion and iteration
-
-### Submitting Pull Requests
-
-#### 1. Fork and Create Branch
-
-```bash
-# Fork the repo on GitHub, then:
-git clone https://github.com/YOUR-USERNAME/mcp.git
-cd mcp
-git checkout -b feature/your-feature-name
-```
-
-**Branch naming**:
-
-- `feature/description` - New features
-- `fix/description` - Bug fixes
-- `docs/description` - Documentation
-- `dx-<issue-num>-description` - DX improvements
-
-#### 2. Make Your Changes
-
-**Code Style**:
-
-- Follow patterns in [AGENTS.md](./AGENTS.md)
-- Use arrow functions for declarations
-- Run `bun run check:write` to auto-fix style issues
-
-**Testing**:
-
-- Add tests for new features
-- Maintain >80% coverage for utilities
-- Run `bun test` to verify
-
-**Documentation**:
-
-- Update AGENTS.md for developer-facing changes
-- Update README.md for user-facing changes
-- Add TSDoc comments for public APIs
-
-#### 3. Commit Your Changes
-
-Use [Conventional Commits](https://www.conventionalcommits.org/) format:
-
-```
-<type>(<scope>): <subject>
-
-<body>
-
-<footer>
-```
-
-**Types**:
-
-- `feat`: New feature
-- `fix`: Bug fix
-- `docs`: Documentation
-- `test`: Tests
-- `refactor`: Code refactoring
-- `chore`: Maintenance
-- `ci`: CI/CD changes
-- `perf`: Performance
-- `style`: Code style
-- `build`: Build system
-
-**Scopes** (optional):
-
-- `stdio`, `tests`
-
-**Examples**:
-
-```bash
-git commit -m "feat(stdio): add freshness filter support"
-git commit -m "fix(stdio): handle timeout errors gracefully"
-git commit -m "docs: update API examples in README"
-```
-
-#### 4. Push and Create PR
-
-```bash
-git push origin feature/your-feature-name
-```
-
-Then create a pull request on GitHub with:
-
-- Clear title following commit conventions
-- Description of changes and motivation
-- Reference to related issues
-- Screenshots/examples if applicable
-
-#### 5. Code Review
-
-- Maintainers will review your PR
-- Address feedback constructively
-- Keep PR focused (one feature/fix per PR)
-- Be patient - reviews take time
-
-**PR Checklist**:
-
-- [ ] All tests pass (`bun test`)
-- [ ] Code quality checks pass (`bun run check`)
-- [ ] Documentation updated
-- [ ] Commit messages follow conventions
-- [ ] Branch is up-to-date with main
-
-## Development Workflow
-
-### Quality Checks
-
-Before submitting:
-
-```bash
-bun run check          # Biome + TypeScript + package.json
-bun test               # Run all tests
-bun test --coverage    # Check coverage
-```
-
-### Git Hooks
-
-Pre-commit hooks run automatically:
-
-- Biome formatting and linting
-- package.json formatting
-
-**Never bypass hooks** with `--no-verify`
-
-### Local Testing
-
-Run the stdio bridge locally:
-
-```bash
-bun run dev
-```
-
-Then connect your MCP client to the spawned process.
-
-### Architecture
-
-For codebase architecture, patterns, and technical details, see [AGENTS.md](./AGENTS.md).
-
-## Getting Help
-
-### Documentation
-
-- **Users**: [README.md](./README.md)
-- **Developers**: [AGENTS.md](./AGENTS.md)
-- **You.com Docs**: https://documentation.you.com
-
-### Support Channels
-
-- **GitHub Issues**: Bug reports and feature requests
-- **Email**: support@you.com
-- **Web Support**: https://you.com/support/contact-us
-
-### Maintainer Response Time
-
-We aim to:
-
-- Acknowledge issues within 48 hours
-- Review PRs within 1 week
-- Respond to questions within 3 business days
-
-## Recognition
-
-Contributors are recognized through:
-
-- Co-authorship in commits (Git)
-- Attribution in release notes
-- GitHub contributor graph
-- Acknowledgment in project documentation
-
-## Types of Contributions We Value
-
-Beyond code, we appreciate:
-
-- 📝 Documentation improvements
-- 🐛 Bug reports with clear reproduction steps
-- 💡 Feature ideas and use case feedback
-- 🧪 Test coverage improvements
-- 🎨 UX/DX enhancements
-- 📢 Spreading the word about the project
-
----
-
-**Thank you for contributing to You.com MCP Server!** 🎉
+- `server.json` is the published registry record. Bump its `version` and
+  publish it via the **Registry: publish io.github.youdotcom-oss/mcp**
+  GitHub Actions workflow (`workflow_dispatch`).
+- `README.md` documents the hosted endpoints.

@@ -1,178 +1,98 @@
-# @youdotcom-oss/mcp
+# You.com MCP Server
 
-Bin-only STDIO bridge for the hosted You.com MCP server at `https://api.you.com/mcp`.
+You.com's MCP server is **hosted** — connect any client that speaks
+Streamable HTTP directly. No local install, no bridge process.
 
-This package does not register tools locally and does not contain REST tool logic. Its only job is to proxy STDIO MCP traffic to the hosted remote server.
+> The `@youdotcom-oss/mcp` npm package (STDIO bridge) is **deprecated**.
+> Point your client at a hosted endpoint below instead.
 
-## Quick start
+## Endpoints
 
-```jsonc
-// Add this to your MCP client config (Claude Desktop, Cursor, Windsurf, etc.)
-// Free tier — no API key, no signup.
-{
-  "mcpServers": {
-    "you": {
-      "command": "npx",
-      "args": ["@youdotcom-oss/mcp"],
-      "env": { "YDC_PROFILE": "free" }
-    }
-  }
-}
-```
+| Scope | URL | Auth |
+| --- | --- | --- |
+| Default tools | `https://api.you.com/mcp` | OAuth or API key |
+| Finance | `https://api.you.com/mcp/finance` | OAuth or API key |
+| Research | `https://api.you.com/mcp/research` | OAuth or API key |
+| Free (keyless) | `https://api.you.com/mcp/free` | none |
 
-If your client supports remote MCP, point it at `https://api.you.com/mcp?profile=free` directly — no local process needed.
+## Authentication
 
-### Claude Desktop
+The default, finance, and research endpoints accept **either**:
 
-Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) or `%APPDATA%\Claude\claude_desktop_config.json` (Windows):
+- **OAuth** — clients that support the MCP authorization flow discover the
+  authorization server from the endpoint's protected-resource metadata and
+  run the flow automatically. No API key required.
+- **API key** — send your key as a bearer token:
+  `Authorization: Bearer <YDC_API_KEY>`.
 
-```jsonc
-{
-  "mcpServers": {
-    "you": {
-      "command": "npx",
-      "args": ["@youdotcom-oss/mcp"],
-      "env": { "YDC_PROFILE": "free" }
-    }
-  }
-}
-```
+The free endpoint needs no authentication.
 
-Authenticated (all default tools):
+## Connect
+
+### OAuth
+
+Point the client at the endpoint and let it complete the OAuth flow:
 
 ```jsonc
 {
   "mcpServers": {
-    "you": {
-      "command": "npx",
-      "args": ["@youdotcom-oss/mcp"],
-      "env": { "YDC_API_KEY": "<your-key>" }
-    }
+    "you": { "url": "https://api.you.com/mcp" }
   }
 }
 ```
 
-### Claude Code
+The same applies to `https://api.you.com/mcp/finance` and
+`https://api.you.com/mcp/research`.
 
-```bash
-# Free tier
-claude mcp add you -e YDC_PROFILE=free -- npx @youdotcom-oss/mcp
-
-# Authenticated
-claude mcp add you -e YDC_API_KEY=<your-key> -- npx @youdotcom-oss/mcp
-```
-
-### Cursor
-
-Add to `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
+### API key
 
 ```jsonc
 {
   "mcpServers": {
     "you": {
-      "command": "npx",
-      "args": ["@youdotcom-oss/mcp"],
-      "env": { "YDC_PROFILE": "free" }
+      "url": "https://api.you.com/mcp",
+      "headers": { "Authorization": "Bearer <YDC_API_KEY>" }
     }
   }
 }
 ```
 
-### Windsurf
-
-Add to `~/.codeium/windsurf/mcp_config.json`:
+### Free tier — no auth
 
 ```jsonc
 {
   "mcpServers": {
-    "you": {
-      "command": "npx",
-      "args": ["@youdotcom-oss/mcp"],
-      "env": { "YDC_PROFILE": "free" }
-    }
+    "you": { "url": "https://api.you.com/mcp/free" }
   }
 }
 ```
 
-### VS Code
+The free endpoint is a separate keyless server with a constrained tool set:
+`you-search` (only `query`, `count`, `freshness`, `highlights`), `you-extract`,
+and `you-discover`.
 
-Add to your user or workspace `mcp.json`:
+Tool scoping is available on the authenticated endpoints via the `tools`
+query parameter, e.g. `https://api.you.com/mcp?tools=you-search,you-finance`.
 
-```jsonc
-{
-  "servers": {
-    "you": {
-      "command": "npx",
-      "args": ["@youdotcom-oss/mcp"],
-      "env": { "YDC_PROFILE": "free" }
-    }
-  }
-}
-```
+`?profile=free` on `/mcp` is a **307 redirect** to `/mcp/free` for backwards
+compatibility — point keyless clients at `/mcp/free` directly.
 
-### Any MCP client (remote)
+## Tools
 
-If your client speaks streamable HTTP, skip the local bridge:
+The default endpoint exposes:
 
-```
-https://api.you.com/mcp?profile=free
-```
+- `you-search` — web search
+- `you-extract` — page and content extraction
+- `you-balance` — account balance
+- `you-discover` — agent and MCP discovery
 
-Authenticated:
-
-```
-https://api.you.com/mcp
-Authorization: Bearer <your-key>
-```
-
-## Install
-
-```bash
-bun add @youdotcom-oss/mcp
-```
-
-Or run it directly:
-
-```bash
-npx @youdotcom-oss/mcp
-```
-
-## Environment
-
-- `YDC_API_KEY`
-  Optional. Sent as `Authorization: Bearer <key>`.
-- `YDC_PROFILE`
-  Optional. When set to `free`, routes the bridge to `https://api.you.com/mcp?profile=free`.
-- `YDC_ALLOWED_TOOLS`
-  Optional. Comma-separated hosted tool ids to expose through `https://api.you.com/mcp?tools=...`.
-
-`YDC_PROFILE` takes precedence over `YDC_ALLOWED_TOOLS`.
-
-## Tool exposure
-
-The default hosted MCP URL exposes four tools:
-
-- `you-search`
-- `you-contents`
-- `you-balance`
-- `you-discover`
-
-Two additional tools are available on request:
+The finance and research scopes add:
 
 - `you-finance`
 - `you-research`
 
-Request additional tools explicitly with `tools`. `tools` scopes the visible tool set.
-
-Today, `profile=free` is a keyless mode. It overrides `tools` and exposes `you-search` and `you-discover`.
-
-Examples:
-
-- Default tool set: `https://api.you.com/mcp`
-- Finance only: `https://api.you.com/mcp?tools=you-finance`
-- Search plus finance: `https://api.you.com/mcp?tools=you-search,you-finance`
-- Research only: `https://api.you.com/mcp?tools=you-research`
-- Free profile (keyless): `https://api.you.com/mcp?profile=free`
+The keyless free endpoint exposes a constrained subset: `you-search`,
+`you-extract`, and `you-discover`.
 
 ## Links
 
@@ -181,10 +101,6 @@ Examples:
 - MCP registry listing: [`io.github.youdotcom-oss/mcp`](https://registry.modelcontextprotocol.io/?q=io.github.youdotcom-oss%2Fmcp)
 - Issues: [github.com/youdotcom-oss/mcp/issues](https://github.com/youdotcom-oss/mcp/issues)
 - Support: support@you.com
-
-## Contributing
-
-Development setup and code conventions live in [AGENTS.md](./AGENTS.md); contribution flow and PR conventions live in [CONTRIBUTING.md](./CONTRIBUTING.md). Issues and PRs welcome.
 
 ## License
 
