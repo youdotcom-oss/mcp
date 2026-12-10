@@ -10,16 +10,41 @@ Streamable HTTP directly. No local install, no bridge process.
 
 | Scope | URL | Auth |
 | --- | --- | --- |
-| Default tools | `https://api.you.com/mcp` | `Authorization: Bearer <YDC_API_KEY>` (optional) |
-| Finance | `https://api.you.com/mcp/finance` | optional Bearer |
-| Research | `https://api.you.com/mcp/research` | optional Bearer |
+| Default tools | `https://api.you.com/mcp` | OAuth or API key |
+| Finance | `https://api.you.com/mcp/finance` | OAuth or API key |
+| Research | `https://api.you.com/mcp/research` | OAuth or API key |
 | Free (keyless) | `https://api.you.com/mcp/free` | none |
 
-The API key is optional. Omit it to use the keyless free tier.
+## Authentication
+
+The default, finance, and research endpoints accept **either**:
+
+- **OAuth** — clients that support the MCP authorization flow discover the
+  authorization server from the endpoint's protected-resource metadata and
+  run the flow automatically. No API key required.
+- **API key** — send your key as a bearer token:
+  `Authorization: Bearer <YDC_API_KEY>`.
+
+The free endpoint needs no authentication.
 
 ## Connect
 
-Most MCP clients accept a remote server entry:
+### OAuth
+
+Point the client at the endpoint and let it complete the OAuth flow:
+
+```jsonc
+{
+  "mcpServers": {
+    "you": { "url": "https://api.you.com/mcp" }
+  }
+}
+```
+
+The same applies to `https://api.you.com/mcp/finance` and
+`https://api.you.com/mcp/research`.
+
+### API key
 
 ```jsonc
 {
@@ -32,7 +57,7 @@ Most MCP clients accept a remote server entry:
 }
 ```
 
-Free tier — no key, no signup:
+### Free tier — no auth
 
 ```jsonc
 {
