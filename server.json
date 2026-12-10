@@ -3,7 +3,7 @@
   "name": "io.github.youdotcom-oss/mcp",
   "title": "You.com Web Access & AI",
   "description": "Real-time web search, page extraction, cited research, finance data, and agent discovery",
-  "version": "4.2.0",
+  "version": "4.3.0",
   "remotes": [
     {
       "type": "streamable-http",
