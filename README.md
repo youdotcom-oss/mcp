@@ -67,9 +67,15 @@ The same applies to `https://api.you.com/mcp/finance` and
 }
 ```
 
-Tool scoping is also available through query parameters, e.g.
-`https://api.you.com/mcp?tools=you-search,you-finance` or
-`https://api.you.com/mcp?profile=free`.
+The free endpoint is a separate keyless server with a constrained tool set:
+`you-search` (only `query`, `count`, `freshness`, `highlights`), `you-extract`,
+and `you-discover`.
+
+Tool scoping is available on the authenticated endpoints via the `tools`
+query parameter, e.g. `https://api.you.com/mcp?tools=you-search,you-finance`.
+
+`?profile=free` on `/mcp` is a **307 redirect** to `/mcp/free` for backwards
+compatibility — point keyless clients at `/mcp/free` directly.
 
 ## Tools
 
@@ -84,6 +90,9 @@ The finance and research scopes add:
 
 - `you-finance`
 - `you-research`
+
+The keyless free endpoint exposes a constrained subset: `you-search`,
+`you-extract`, and `you-discover`.
 
 ## Links
 
