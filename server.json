@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.youdotcom-oss/mcp",
   "title": "You.com Web Access & AI",
-  "description": "Web search, AI agent, and content extraction via You.com APIs",
+  "description": "Real-time web search, content extraction, cited research, and finance data for AI agents",
   "version": "4.2.0",
   "remotes": [
     {
