@@ -16,39 +16,34 @@
           "isSecret": true
         }
       ]
-    }
-  ],
-  "packages": [
+    },
     {
-      "registryType": "npm",
-      "identifier": "@youdotcom-oss/mcp",
-      "version": "4.2.0",
-      "transport": {
-        "type": "stdio"
-      },
-      "environmentVariables": [
+      "type": "streamable-http",
+      "url": "https://api.you.com/mcp/finance",
+      "headers": [
         {
-          "name": "YDC_API_KEY",
-          "description": "You.com API key (optional — omit for free tier)",
+          "name": "Authorization",
+          "description": "Bearer (You.com API key)",
           "isRequired": false,
-          "isSecret": true,
-          "format": "string"
-        },
-        {
-          "name": "YDC_PROFILE",
-          "description": "Hosted MCP profile to expose through the STDIO bridge (currently supports free)",
-          "isRequired": false,
-          "isSecret": false,
-          "format": "string"
-        },
-        {
-          "name": "YDC_ALLOWED_TOOLS",
-          "description": "Comma-separated hosted tool ids to expose through the STDIO bridge",
-          "isRequired": false,
-          "isSecret": false,
-          "format": "string"
+          "isSecret": true
         }
       ]
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://api.you.com/mcp/research",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer (You.com API key)",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://api.you.com/mcp/free"
     }
   ],
   "repository": {

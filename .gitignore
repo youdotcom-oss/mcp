@@ -1,22 +1,6 @@
-# Node
-.npmrc
-package-lock.json
-yarn.lock
-pnpm-lock.yaml
-**/node_modules/
-**/.pnpm-store/
-
-# Build outputs
-**/dist/*
-**/build/*
-*.tsbuildinfo
-**/bin/*
-
 # Environment variables
 .env*
 .env
-.env.*
-!.env.example
 
 # API keys and secrets
 *.key
@@ -45,37 +29,11 @@ Thumbs.db
 *.log
 loglevel.json
 
-# Coverage
-**/coverage/
-*.lcov
-**/.nyc_output/
-
-# Test artifacts
-test-results/
-test-output/
-results.json
-
 # Temporary files
 tmp/
 temp/
 .tmp/
 *.bak
-
-# Cache directories
-**/.cache/
-**/.npm
-
-# Runtime data
-**/pids/
-*.pid
-*.seed
-*.pid.lock
-
-# Output of 'npm pack'
-*.tgz
-
-# TypeScript cache
-*.tsbuildinfo
 
 # Claude
 .claude/settings.local.json

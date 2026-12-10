@@ -1,3 +1,0 @@
-#!/bin/sh
-
-bunx commitlint -x @commitlint/config-conventional -e $1
