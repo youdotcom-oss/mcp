@@ -1,0 +1,56 @@
+name: Bug report
+description: Report a problem with the hosted You.com MCP server or this registry metadata
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. This repository hosts registry metadata only.
+        Do **not** include API keys, tokens, or personal data.
+  - type: dropdown
+    id: endpoint
+    attributes:
+      label: Endpoint
+      description: Which endpoint were you using?
+      options:
+        - https://api.you.com/mcp
+        - https://api.you.com/mcp/finance
+        - https://api.you.com/mcp/research
+        - https://api.you.com/mcp/free
+        - Other / not sure
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: MCP client
+      description: Which client and version are you using?
+      placeholder: Claude Desktop 1.2.3
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or output
+      description: Redact secrets before pasting.
+      render: shell
+    validations:
+      required: false
