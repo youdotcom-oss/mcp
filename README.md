@@ -51,7 +51,7 @@ Tool scoping is also available through query parameters, e.g.
 The default endpoint exposes:
 
 - `you-search` — web search
-- `you-contents` — page and content extraction
+- `you-extract` — page and content extraction
 - `you-balance` — account balance
 - `you-discover` — agent and MCP discovery
 
