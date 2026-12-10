@@ -44,6 +44,10 @@
     {
       "type": "streamable-http",
       "url": "https://api.you.com/mcp/free"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://you.com/docs/_mcp/server"
     }
   ],
   "repository": {
