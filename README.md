@@ -1,5 +1,7 @@
 # You.com MCP Server
 
+[![version](https://img.shields.io/badge/version-4.3.0-blue.svg)](https://registry.modelcontextprotocol.io/?q=io.github.youdotcom-oss%2Fmcp)
+
 You.com's MCP server is **hosted** — connect any client that speaks
 Streamable HTTP directly. No local install, no bridge process.
 
