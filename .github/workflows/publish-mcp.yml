@@ -42,7 +42,12 @@ jobs:
 
           jq --arg v "$VERSION" '.version = $v' server.json > server.tmp && mv server.tmp server.json
 
-          # Keep the README version badge in sync
+          # Keep the README version badge in sync. Fail loudly if the badge is
+          # missing or its format changed, so we never publish a stale version.
+          if ! grep -qE "img\.shields\.io/badge/version-[0-9]+\.[0-9]+\.[0-9]+" README.md; then
+            echo "::error::README version badge not found or format changed; update the sync pattern" >&2
+            exit 1
+          fi
           sed -i -E "s#(img\.shields\.io/badge/version-)[0-9]+\.[0-9]+\.[0-9]+#\1${VERSION}#" README.md
 
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
